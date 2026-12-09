@@ -3,8 +3,11 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![CI](https://img.shields.io/badge/CI-pytest%20offline-brightgreen.svg)](.github/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?logo=vercel)](https://triagelens-rho.vercel.app)
 
 **TriageLens** is an offline, local-first SOC triage engine for Windows Sysmon and Security telemetry. It normalises raw event logs into SQLite, evaluates curated Sigma rules with a custom Python matcher, enriches alerts with offline MITRE ATT&CK metadata and process trees, correlates host activity into severity-ranked incidents, and generates evidence-grounded incident summaries using a local Ollama model defended against log-borne prompt injection.
+
+> **One-Click Live Demo:** [Launch TriageLens on Vercel](https://triagelens-rho.vercel.app) *(runs in `TRIAGELENS_DEMO_MODE=1` with pre-seeded incidents and grounded summaries; run locally for full live EVTX/JSON ingestion and Ollama inference)*.
 
 ---
 
@@ -43,7 +46,9 @@ flowchart LR
 
 ## Dashboard Preview
 
-*(Captured locally from `python -m triagelens app` against OTRF Windows telemetry and an Office-to-PowerShell prompt-injection demo scenario.)*
+**Live Preview:** [https://triagelens-rho.vercel.app](https://triagelens-rho.vercel.app)
+
+*(Screenshots below were captured locally from `python -m triagelens app` against OTRF Windows telemetry and an Office-to-PowerShell prompt-injection demo scenario.)*
 
 ### Severity-Ranked Incident Queue
 Displays host, UTC timestamp, kill-chain tactics, technique/alert counts, grounding verification badge, prompt-injection flag, and analyst decision.
@@ -152,6 +157,8 @@ Generated via `python -m triagelens eval --output results.md` against 20 public 
 ---
 
 ## Container Preview (`Dockerfile.vercel`)
+
+- **Live Deployment:** [https://triagelens-rho.vercel.app](https://triagelens-rho.vercel.app)
 
 A stateless OCI container definition ([Dockerfile.vercel](Dockerfile.vercel)) is included for instant cloud demo previews with `TRIAGELENS_DEMO_MODE=1` serving Streamlit on `$PORT` (port `80` default) backed by an ephemeral `/tmp/triagelens_demo.db`. On serverless container platforms that scale to zero, uploaded datasets and analyst decisions persist only for the lifetime of a warm container instance, and pre-seeded grounded summaries replace local Ollama inference.
 
