@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "triagelens"
+version = "1.0.0"
+description = "Offline, local-first SOC triage application for Windows Sysmon and Security logs."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.6,<3.0",
+    "pyyaml>=6.0,<7.0",
+    "ollama>=0.3,<1.0",
+    "streamlit>=1.35,<2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<10.0",
+]
+
+[project.scripts]
+triagelens = "triagelens.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["triagelens*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra"

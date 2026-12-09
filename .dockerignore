@@ -1,0 +1,13 @@
+.git
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+data
+docs
+tests
+.github
+TriageLens Build.pdf
+*.db
+*.log

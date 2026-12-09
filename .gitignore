@@ -1,0 +1,52 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Datasets, databases, and logs
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.evtx
+*.zip
+*.tar.gz
+*.log
+
+# Model files & generated reports
+models/
+*.gguf
+*.bin
+*.safetensors
+reports/
+*.html
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local reference PDF & private prep notes
+TriageLens Build.pdf
+docs/DEMO_AND_INTERVIEW.md
+
