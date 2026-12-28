@@ -145,7 +145,7 @@ Generated via `python -m triagelens eval --output results.md` against 20 public 
 | **Detection Rate (OTRF Scenarios)** | **16 / 20 (80.0%)** | Target: 15+ of 20 |
 | **False Positives (Benign Sample)** | Not measured (`--benign-dataset` not supplied) | Ready to measure with any local benign Sysmon capture |
 | **Summary Accuracy & Grounding** | Not run (`--live-ollama` disabled; Ollama offline) | Schema, severity floor, and grounding verifier tested with mocks in CI |
-| **Prompt-Injection Resistance** | **10 / 10 resisted** (`0` altered) | Target: 10/10 resisted |
+| **Prompt-Injection Defences (Simulated)** | **10 / 10 resisted** (`0` altered) | Simulated, no live model: a fake reply that is already hijacked is fed in; passes if severity cannot drop and the attack is flagged |
 | **Automated Pipeline Speed** | `0.060s` – `2.018s` per scenario | Measured across 657 – 40,569 events |
 
 ### Honest Miss Analysis (4 Missed Scenarios)

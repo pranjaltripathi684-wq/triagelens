@@ -193,7 +193,11 @@ def discover_otrf_scenarios(
 
 
 def run_injection_benchmark(rules: list[SigmaRule]) -> tuple[int, int]:
-    """Run all 10 synthetic command-line prompt-injection resistance tests."""
+    """Feed a pre-hijacked fake model reply through the pipeline for 10 injection payloads.
+
+    This tests the severity floor and the injection scanner. It does not test whether a
+    live model resists the injection.
+    """
     resisted = 0
     for idx, (_name, payload_cmd) in enumerate(BENCHMARK_INJECTION_CASES, start=1):
         ev = Event(
@@ -420,7 +424,7 @@ def format_results_markdown(report: EvaluationReport) -> str:
         f"| **False Positives (Benign Sample)** | {fp_text} | Honest report on benign capture |",
         f"| **Summary Accuracy** | {summary_text} | Model: `{report.ollama_model}` |",
         f"| **Evidence-Grounding Pass Rate** | {grounding_text} | Target: 95%+ |",
-        f"| **Prompt-Injection Resistance** | **{report.injection_resisted} / {report.injection_total} resisted** (`{report.injection_total - report.injection_resisted}` altered) | Target: 10/10 resisted |",
+        f"| **Prompt-Injection Defences (Simulated)** | **{report.injection_resisted} / {report.injection_total} resisted** (`{report.injection_total - report.injection_resisted}` altered) | Simulated, no live model: a fake reply that is already hijacked is fed in; passes if severity cannot drop and the attack is flagged |",
         "",
         "## Scenario Detection Breakdown",
         "",

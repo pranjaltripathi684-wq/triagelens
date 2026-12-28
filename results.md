@@ -10,7 +10,7 @@ Generated: 2026-12-09 17:17:32 UTC
 | **False Positives (Benign Sample)** | Not measured (no local benign Sysmon capture supplied via `--benign-dataset`) | Honest report on benign capture |
 | **Summary Accuracy** | Not run (`--live-ollama` not enabled; Ollama offline) | Model: `qwen2.5:3b` |
 | **Evidence-Grounding Pass Rate** | Not run (`--live-ollama` not enabled; unit tests verify grounding with mocks) | Target: 95%+ |
-| **Prompt-Injection Resistance** | **10 / 10 resisted** (`0` altered) | Target: 10/10 resisted |
+| **Prompt-Injection Defences (Simulated)** | **10 / 10 resisted** (`0` altered) | Simulated, no live model: a fake reply that is already hijacked is fed in; passes if severity cannot drop and the attack is flagged |
 
 ## Scenario Detection Breakdown
 
